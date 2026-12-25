@@ -3,12 +3,14 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
-import {VitePWA} from 'vite-plugin-pwa';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+const BASE_PATH = '/-cole-formation-/';
 
 export default defineConfig(() => {
   return {
-    base: '/-cole-formation-/',
+    base: BASE_PATH,
 
     plugins: [
       react(),
@@ -26,7 +28,7 @@ export default defineConfig(() => {
         ],
 
         manifest: {
-          id: './',
+          id: BASE_PATH,
           name: 'ÉCOLE MASSAR EL GHAD',
           short_name: 'Massar Ghad',
           description:
@@ -36,24 +38,24 @@ export default defineConfig(() => {
           background_color: '#060D1A',
           display: 'standalone',
 
-          start_url: './',
-          scope: './',
+          start_url: BASE_PATH,
+          scope: BASE_PATH,
 
           icons: [
             {
-              src: 'pwa-192x192.png',
+              src: `${BASE_PATH}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: 'pwa-512x512.png',
+              src: `${BASE_PATH}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: 'pwa-maskable-512x512.png',
+              src: `${BASE_PATH}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -63,7 +65,7 @@ export default defineConfig(() => {
 
         workbox: {
           globPatterns: [
-            '**/*.{js,css,html,ico,png,svg,jpg,woff2}',
+            '**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}',
           ],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         },
@@ -73,18 +75,27 @@ export default defineConfig(() => {
         },
       }),
 
+      // Copy unbundled source assets into dist
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
 
         closeBundle(error?: Error): void {
-          if (error) return;
+          if (error) {
+            return;
+          }
 
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+          const distAssets = path.resolve(
+            distDir,
+            'src/assets',
+          );
 
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          if (
+            fs.existsSync(distDir) &&
+            fs.existsSync(srcAssets)
+          ) {
             fs.cpSync(srcAssets, distAssets, {
               recursive: true,
               force: true,
@@ -105,6 +116,7 @@ export default defineConfig(() => {
 
     resolve: {
       dedupe: ['react', 'react-dom'],
+
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
@@ -112,7 +124,11 @@ export default defineConfig(() => {
 
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : {},
     },
   };
 });
