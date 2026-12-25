@@ -1,6 +1,6 @@
 import type { RoleDefinition, RoleId } from '../types';
 
-export const SCHOOL_LOGO_SRC = '/assets/aistudio/1798220931904_b715b57b.jpg';
+export const SCHOOL_LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/1798220931904_b715b57b.jpg`;
 
 export const SCHOOL_PHONES = [
   '0699 60 20 01',
