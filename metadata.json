@@ -1,0 +1,6 @@
+{
+  "name": "ÉCOLE MASSAR EL GHAD — مدرسة مسار الغد للتدريب والتكوين",
+  "description": "المنصة الرقمية الفاخرة ونظام الإدارة الشامل لمدرسة مسار الغد للتدريب والتكوين — حسين داي (الجزائر العاصمة) وعليليقية (بومرداس).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
